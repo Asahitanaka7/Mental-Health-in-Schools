@@ -2,6 +2,21 @@
   "framework": "vite",
   "buildCommand": "pnpm --filter @workspace/data-app run build",
   "outputDirectory": "artifacts/data-app/dist/public",
+  "headers": [
+    {
+      "source": "/api/research/story",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=300"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
