@@ -190,7 +190,7 @@ function Documentary() {
   };
 
   const statsCsv = useMemo(
-    () => story?.stats.map((stat) => ({ value: stat.value, label: stat.label, detail: stat.detail })) ?? [],
+    () => story?.stats?.map((stat) => ({ value: stat.value, label: stat.label, detail: stat.detail })) ?? [],
     [story?.stats],
   );
 
@@ -272,11 +272,11 @@ function Documentary() {
               <h1 className="max-w-4xl font-serif text-6xl leading-[.88] tracking-[-.04em] sm:text-7xl md:text-[8.8rem]">
                 Mental<br /><em>Health</em><br /><span className="text-[hsl(var(--accent))]">in Schools</span>
               </h1>
-              <p className="mt-8 max-w-xl text-lg leading-8 text-[hsl(var(--muted-foreground))]">{story.subtitle}</p>
+              <p className="mt-8 max-w-xl text-lg leading-8 text-[hsl(var(--muted-foreground))]">{story.subtitle ?? 'A source-grounded account of mental health in schools.'}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-[hsl(var(--muted-foreground))]">
-                <span className="font-semibold text-[hsl(var(--foreground))]">{story.authors.join(' · ')}</span>
+                <span className="font-semibold text-[hsl(var(--foreground))]">{story.authors?.join(' · ') ?? 'The research team'}</span>
                 <span className="h-1 w-1 rounded-full bg-[hsl(var(--accent))]" />
-                <span>{story.publication}</span>
+                <span>{story.publication ?? 'Research archive'}</span>
               </div>
             </div>
             <div className="relative border-l border-[hsl(var(--accent))] pl-6 md:mb-2">
@@ -296,14 +296,14 @@ function Documentary() {
               <span className="font-mono text-[10px] uppercase tracking-[.16em] text-[hsl(var(--primary-foreground)/.6)]">A bounded case study · not a national estimate</span>
             </div>
             <div className="grid gap-0 md:grid-cols-3">
-              {story.stats.map((stat, index) => <StatBlock key={`${stat.label}-${index}`} {...stat} index={index} />)}
+              {story.stats?.map((stat, index) => <StatBlock key={`${stat.label}-${index}`} {...stat} index={index} />) ?? null}
             </div>
           </div>
         </section>
 
         <div className="mx-auto max-w-6xl px-5 md:px-10">
           <SectionIntro id="issue" no="01" eyebrow="Context" title="The issue is visible. The causes are not always simple.">
-            <p>{story.title} begins with a question that resists a quick answer: what happens when the pressures around learning become pressures on a learner?</p>
+            <p>{story.title ?? 'This research story'} begins with a question that resists a quick answer: what happens when the pressures around learning become pressures on a learner?</p>
             <p className="mt-4">The research situates mental health within everyday school life—stress, relationships, expectations, support, and the conditions that shape whether a student can ask for help.</p>
           </SectionIntro>
 
@@ -314,12 +314,12 @@ function Documentary() {
                 <h3 className="mt-4 font-serif text-3xl leading-tight">Wellbeing is not a side note to education.</h3>
               </div>
               <div className="grid gap-px overflow-hidden rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--border))] sm:grid-cols-3">
-                {story.consequences.map((consequence, index) => (
+                {story.consequences?.map((consequence, index) => (
                   <div key={consequence} className="bg-[hsl(var(--card))] p-5" data-testid={`consequence-${index}`}>
                     <span className="font-mono text-xs text-[hsl(var(--accent))]">0{index + 1}</span>
                     <p className="mt-8 text-sm leading-6">{consequence}</p>
                   </div>
-                ))}
+                )) ?? null}
               </div>
             </div>
           </section>
@@ -330,7 +330,7 @@ function Documentary() {
 
           <section className="py-14 md:py-20">
             <div className="relative grid gap-3 md:grid-cols-2">
-              {story.researchQuestions.map((question) => (
+              {story.researchQuestions?.map((question) => (
                 <article key={question.number} className="group rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card)/.64)] p-6 transition-transform hover:-translate-y-1" data-testid={`question-${question.number}`}>
                   <div className="flex items-start justify-between">
                     <span className="font-mono text-xs text-[hsl(var(--accent))]">Q{String(question.number).padStart(2, '0')}</span>
@@ -339,7 +339,7 @@ function Documentary() {
                   <h3 className="mt-10 font-serif text-3xl">{question.title}</h3>
                   <p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">{question.question}</p>
                 </article>
-              ))}
+              )) ?? null}
             </div>
           </section>
 
@@ -349,13 +349,13 @@ function Documentary() {
 
           <section className="py-14 md:py-20">
             <div className="grid gap-4 md:grid-cols-3">
-              {story.frameworkDomains.map((domain, index) => (
+              {story.frameworkDomains?.map((domain, index) => (
                 <article key={domain.title} className={`rounded-2xl p-6 ${index === 0 ? 'bg-[hsl(var(--accent))] text-[hsl(var(--accent-foreground))]' : 'border border-[hsl(var(--border))] bg-[hsl(var(--card))]'}`} data-testid={`framework-${index}`}>
                   <span className="font-mono text-xs opacity-70">PATHWAY 0{index + 1}</span>
                   <h3 className="mt-12 font-serif text-3xl">{domain.title}</h3>
                   <p className="mt-4 text-sm leading-6 opacity-80">{domain.description}</p>
                 </article>
-              ))}
+              )) ?? null}
             </div>
             <p className="mt-6 max-w-2xl text-xs leading-5 text-[hsl(var(--muted-foreground))]"><span className="font-semibold text-[hsl(var(--foreground))]">Conceptual pathway:</span> these domains describe how support may move through a school context. They are not measured causal effects.</p>
           </section>
@@ -366,14 +366,14 @@ function Documentary() {
 
           <section className="py-14 md:py-20">
             <div className="relative ml-2 border-l border-[hsl(var(--accent))] md:ml-20">
-              {story.methodSteps.map((step, index) => (
+              {story.methodSteps?.map((step, index) => (
                 <div key={step.number} className="relative pb-10 pl-8 last:pb-0 md:pl-12" data-testid={`method-step-${index}`}>
                   <span className="absolute -left-[9px] top-0 flex h-[17px] w-[17px] items-center justify-center rounded-full border-4 border-[hsl(var(--background))] bg-[hsl(var(--accent))]" />
                   <span className="font-mono text-xs text-[hsl(var(--accent))]">STEP {String(step.number).padStart(2, '0')}</span>
                   <h3 className="mt-2 font-serif text-3xl">{step.title}</h3>
                   <p className="mt-2 max-w-xl text-sm leading-6 text-[hsl(var(--muted-foreground))]">{step.detail}</p>
                 </div>
-              ))}
+              )) ?? null}
             </div>
             <div className="mt-12 flex flex-wrap items-center gap-2">
               <SourceBadge>3 schools</SourceBadge>
@@ -388,7 +388,7 @@ function Documentary() {
 
           <section className="py-14 md:py-20">
             <div className="space-y-3">
-              {story.findings.map((finding, index) => {
+              {story.findings?.map((finding, index) => {
                 const isOpen = openFinding === index;
                 return (
                   <article key={finding.number} className={`overflow-hidden rounded-2xl border transition-colors ${isOpen ? 'border-[hsl(var(--accent))] bg-[hsl(var(--card))]' : 'border-[hsl(var(--border))] bg-[hsl(var(--card)/.46)]'}`} data-testid={`finding-${index}`}>
@@ -405,7 +405,7 @@ function Documentary() {
                         <div>
                           <p className="text-sm leading-7">{finding.summary}</p>
                           <div className="mt-6 grid gap-2">
-                            {finding.evidence.map((evidence, evidenceIndex) => (
+                            {finding.evidence?.map((evidence, evidenceIndex) => (
                               <div key={evidence} className="flex gap-3 rounded-xl bg-[hsl(var(--background))] p-4 text-sm leading-6 text-[hsl(var(--muted-foreground))]" data-testid={`evidence-${index}-${evidenceIndex}`}>
                                 <Check size={16} className="mt-1 shrink-0 text-[hsl(var(--accent))]" />
                                 <span>{evidence}</span>
@@ -419,10 +419,10 @@ function Documentary() {
                           <p className="mt-4 text-xs leading-5 text-[hsl(var(--muted-foreground))]">This is an implication, not a causal claim or nationwide finding.</p>
                         </div>
                       </div>
-                    )}
+                            ) ?? null}
                   </article>
                 );
-              })}
+              }) ?? null}
             </div>
           </section>
 
@@ -434,7 +434,7 @@ function Documentary() {
                 <p className="mt-5 text-sm leading-6 text-[hsl(var(--muted-foreground))]">The recommendations point towards practical attention—not a single programme or universal prescription.</p>
               </div>
               <div className="space-y-2">
-                {story.recommendations.map((recommendation, index) => {
+                {story.recommendations?.map((recommendation, index) => {
                   const isOpen = openRecommendation === index;
                   return (
                     <article key={recommendation.number} className="border-b border-[hsl(var(--border))]" data-testid={`recommendation-${index}`}>
@@ -447,13 +447,13 @@ function Documentary() {
                         <div className="pb-6 pl-9">
                           <p className="text-sm leading-6 text-[hsl(var(--muted-foreground))]">{recommendation.detail}</p>
                           <ul className="mt-4 space-y-2">
-                            {recommendation.actions.map((action) => <li key={action} className="flex gap-2 text-sm leading-6"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--accent))]" />{action}</li>)}
+                            {recommendation.actions?.map((action) => <li key={action} className="flex gap-2 text-sm leading-6"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--accent))]" />{action}</li>) ?? null}
                           </ul>
                         </div>
                       )}
                     </article>
                   );
-                })}
+                }) ?? null}
               </div>
             </div>
           </section>
@@ -486,7 +486,7 @@ function Documentary() {
                   <BookOpen size={18} className="text-[hsl(var(--accent))]" />
                   <span className="font-semibold">Muktibodh Journal of Education</span>
                 </div>
-                <p className="mt-3 max-w-xl text-xs leading-5 text-[hsl(var(--muted-foreground))]">{story.publication}. Research documentary by {story.authors.join(' and ')}.</p>
+                <p className="mt-3 max-w-xl text-xs leading-5 text-[hsl(var(--muted-foreground))]">{story.publication ?? 'Research archive'}. Research documentary by {story.authors?.join(' and ') ?? 'the research team'}.</p>
                 <div className="mt-4 flex items-center gap-2 text-[10px] uppercase tracking-[.14em] text-[hsl(var(--muted-foreground))]">
                   <span className={`h-1.5 w-1.5 rounded-full ${healthQuery.isSuccess ? 'bg-[hsl(var(--accent))]' : 'bg-[hsl(var(--destructive))]'}`} />
                   {healthQuery.isSuccess ? 'Archive connected' : 'Archive status unavailable'}
